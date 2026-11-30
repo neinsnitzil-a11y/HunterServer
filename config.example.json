@@ -1,0 +1,27 @@
+{
+  "host": "0.0.0.0",
+  "port": 8443,
+  "tls_cert": "certs/server.crt",
+  "tls_key": "certs/server.key",
+  "data_dir": "data",
+  "quota_bytes": 26843545600,
+  "max_file_bytes": 4294967296,
+  "min_free_disk_bytes": 2147483648,
+  "admins": [
+    "your_username_here"
+  ],
+  "signups_per_ip_hour": 5,
+  "webrtc": true,
+  "sfu_public_ip": "",
+  "sfu_port_min": 50000,
+  "sfu_port_max": 50200,
+  "turn_secret": "",
+  "turn_host": "",
+  "media_kbps": 6000,
+  "ring_seconds": 45,
+  "new_account_quota_bytes": 2147483648,
+  "new_account_hours": 72,
+  "disk_warn_pct": 80,
+  "disk_full_pct": 92,
+  "alert_url": ""
+}

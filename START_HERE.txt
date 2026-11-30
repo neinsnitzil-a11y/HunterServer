@@ -1,0 +1,33 @@
+COD Hunter account server 3.1.0 on the 18 TB machine (3.132.216.62)
+===================================================================
+One master folder on the 18 TB volume holds everything:
+  accounts/   profiles/   storage/ (25 GB per user)   database/
+The server creates it on start; each user's entries are created when they sign up.
+
+Your last run: "health check FAILED". This version checks everything before starting and, if something is wrong,
+prints the exact reason (a line starting with STARTUP FAILED, or the server's last log lines).
+
+1. Copy and unzip (from your PC):
+     scp -i your-key.pem codhunter-server-3.1.0.zip ubuntu@3.132.216.62:~
+     ssh -i your-key.pem ubuntu@3.132.216.62
+     unzip -o codhunter-server-3.1.0.zip && cd codhunter-server
+
+2. Where should the data go?   lsblk
+   - an 18T disk with nothing under it (e.g. nvme1n1)  →  sudo bash setup.sh --format-volume /dev/nvme1n1
+   - the 18 TB is your main disk (/ is 18T in: df -h /)  →  sudo bash setup.sh
+   It must end with:   health check: the server answers on port 8443 ✓
+   If not, send me everything from "-- checking the server can start" to the end.
+
+3. Security group of THIS instance → inbound: TCP 8443, UDP 50000-50200, UDP+TCP 3478, TCP 5349, UDP 49160-49200.
+
+4. (optional) Bring accounts from the old server:  sudo bash migrate.sh 18.188.145.207 /home/ubuntu/your-key.pem ubuntu
+
+5. Fingerprint for backend/server/server_pin.txt (REQUIRED to build the app):
+     sudo bash /opt/codhunter-server/show_pin.sh
+
+6. Watch storage:   sudo bash /opt/codhunter-server/storage_report.sh
+   Phone alerts:    put "alert_url": "https://ntfy.sh/<a long random topic>" in /opt/codhunter-server/config.json,
+                    then sudo systemctl restart codhunter-server (subscribe to the topic in the ntfy app)
+   Your username as admin: "admins": ["yourname"] in the same file.
+
+Logs: journalctl -u codhunter-server -n 50 --no-pager
